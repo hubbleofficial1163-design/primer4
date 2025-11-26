@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наша Свадьба</title>
+    <style>
+        /* Базовые стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #2d2d2d;
+            --accent: #8B7355;
+            --dark: #0d0d0d;
+            --gold: #c9a96e;
+            --light: #2d2d2d;
+            --white: #ffffff;
+            --text: #e8e8e8;
+            --text-secondary: #b3b3b3;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Плавные анимации */
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        @keyframes gentleSlideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes gentleScale {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Герой секция - темная тема */
+        .hero {
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: var(--dark);
+            overflow: hidden;
+            padding: 0 20px;
+        }
+
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            animation: fadeIn 2s ease 0.5s forwards;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.6) contrast(1.1);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--white);
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 300;
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: gentleSlideUp 1.2s ease 0.8s forwards;
+            color: var(--white);
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+            letter-spacing: 1px;
+        }
+
+        .names {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 400;
+            margin: 1.5rem 0;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: gentleSlideUp 1.2s ease 1s forwards;
+            color: var(--gold);
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+        }
+
+        .date {
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            font-weight: 300;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: gentleSlideUp 1.2s ease 1.2s forwards;
+            margin-bottom: 2rem;
+            color: var(--white);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            letter-spacing: 2px;
+        }
+
+        /* Секция с timeline */
+        .timeline-section {
+            padding: 80px 0;
+            background: var(--primary);
+        }
+
+        .timeline {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            padding: 0 20px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--gold), var(--accent));
+        }
+
+        @media (min-width: 768px) {
+            .timeline::before {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 50px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            padding-left: 50px;
+        }
+
+        @media (min-width: 768px) {
+            .timeline-item {
+                padding-left: 0;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 80px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                flex-direction: row-reverse;
+            }
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-content {
+            background: var(--secondary);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            position: relative;
+            flex: 1;
+            border: 1px solid #333;
+        }
+
+        @media (min-width: 768px) {
+            .timeline-content {
+                flex: 0 0 45%;
+                padding: 2.5rem;
+            }
+        }
+
+        .timeline-icon {
+            position: absolute;
+            left: -40px;
+            top: 20px;
+            width: 60px;
+            height: 60px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            font-size: 1.2rem;
+            z-index: 2;
+            box-shadow: 0 5px 20px rgba(201, 169, 110, 0.3);
+        }
+
+        @media (min-width: 768px) {
+            .timeline-icon {
+                position: relative;
+                left: auto;
+                top: auto;
+                flex: 0 0 80px;
+                width: 80px;
+                height: 80px;
+                font-size: 1.5rem;
+            }
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .timeline-text {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Секция галереи с видимым текстом */
+        .gallery-section {
+            padding: 80px 0;
+            background: var(--dark);
+        }
+
+        .gallery-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 0 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            aspect-ratio: 4/3;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+        }
+
+        .gallery-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            filter: brightness(0.8);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+            filter: brightness(1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(13, 13, 13, 0.95));
+            color: var(--white);
+            padding: 2rem 1.5rem 1.5rem;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        .gallery-overlay p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            color: var(--text-secondary);
+        }
+
+        /* Секция RSVP */
+        .rsvp-section {
+            padding: 80px 0;
+            background: var(--primary);
+        }
+
+        .rsvp-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .rsvp-title {
+            text-align: center;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin-bottom: 3rem;
+            color: var(--gold);
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease;
+        }
+
+        .rsvp-title.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .info-cards {
+            display: grid;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .info-card {
+            background: var(--secondary);
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--gold);
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .info-card.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .info-card:nth-child(even) {
+            transform: translateX(50px);
+        }
+
+        .info-card:nth-child(even).visible {
+            transform: translateX(0);
+        }
+
+        .info-card h3 {
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .info-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .form-group.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--gold);
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #333;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--secondary);
+            color: var(--text);
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: var(--dark);
+            box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.2);
+        }
+
+        .form-input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23c9a96e'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 16px;
+        }
+
+        .form-select option {
+            background: var(--dark);
+            color: var(--text);
+        }
+
+        .submit-btn {
+            background: var(--gold);
+            color: var(--dark);
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            width: 100%;
+            font-weight: 600;
+        }
+
+        @media (min-width: 768px) {
+            .submit-btn {
+                width: auto;
+            }
+        }
+
+        .submit-btn.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .submit-btn:hover {
+            background: #d4b483;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(201, 169, 110, 0.4);
+        }
+
+        /* Футер */
+        .footer {
+            background: var(--dark);
+            color: var(--text-secondary);
+            text-align: center;
+            padding: 3rem 0;
+            border-top: 1px solid #333;
+        }
+
+        .footer-text {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease;
+        }
+
+        .footer-text.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Уведомления */
+        .notification {
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.3s ease;
+            background: var(--secondary);
+            color: var(--text);
+            border: 1px solid #333;
+        }
+
+        .notification.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .success {
+            background: #1a3a1a;
+            color: #90ee90;
+            border-color: #2d5a2d;
+        }
+
+        .error {
+            background: #3a1a1a;
+            color: #ee9090;
+            border-color: #5a2d2d;
+        }
+
+        .loading {
+            background: #1a2a3a;
+            color: #90c0ee;
+            border-color: #2d3d5a;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Герой секция -->
+    <section class="hero">
+        <div class="hero-image">
+            <img src="4.jpg" alt="Главное фото">
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">Мы создаём семью</h1>
+            <div class="names">Артём & Виктория</div>
+            <div class="date">7 Июля 2025</div>
+        </div>
+    </section>
+
+    <!-- Секция с timeline -->
+    <section class="timeline-section">
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-icon">
+                    <i class="fas fa-ring"></i>
+                </div>
+                <div class="timeline-content">
+                    <h3 class="timeline-title">Церемония</h3>
+                    <p class="timeline-text">Торжественное бракосочетание в окружении самых близких людей</p>
+                    <p class="timeline-text"><strong>17:00</strong></p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-icon">
+                    <i class="fas fa-glass-cheers"></i>
+                </div>
+                <div class="timeline-content">
+                    <h3 class="timeline-title">Фуршет</h3>
+                    <p class="timeline-text">Лёгкие закуски и шампанское в красивом саду</p>
+                    <p class="timeline-text"><strong>18:30</strong></p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <div class="timeline-content">
+                    <h3 class="timeline-title">Банкет</h3>
+                    <p class="timeline-text">Праздничный ужин, тосты и танцы до утра</p>
+                    <p class="timeline-text"><strong>20:00</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Галерея -->
+    <section class="gallery-section">
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="6.jpg" alt="Наша история">
+                <div class="gallery-overlay">
+                    <h3>Первая встреча</h3>
+                    <p>Тот самый день, когда всё началось</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="3.jpg" alt="Путешествия">
+                <div class="gallery-overlay">
+                    <h3>Совместные путешествия</h3>
+                    <p>Открывая мир вместе</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="1.jpg" alt="Моменты счастья">
+                <div class="gallery-overlay">
+                    <h3>Моменты счастья</h3>
+                    <p>Простые радости жизни</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция RSVP -->
+    <section class="rsvp-section">
+        <div class="rsvp-container">
+            <h2 class="rsvp-title">Важное для нас</h2>
+            
+            <div class="info-cards">
+                <div class="info-card">
+                    <h3>Детали мероприятия</h3>
+                    <p><strong>Адрес:</strong> Усадьба "Белая Роза", г. Москва, Рублёвское шоссе, 25</p>
+                    <p><strong>Дресс-код:</strong> Вечерние наряды в пастельных тонах</p>
+                    <p><strong>Парковка:</strong> Бесплатная охраняемая парковка на территории</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>Программа дня</h3>
+                    <p><strong>16:30</strong> - Сбор гостей, welcome drink</p>
+                    <p><strong>17:00</strong> - Церемония бракосочетания</p>
+                    <p><strong>18:30</strong> - Фуршет и фотосессия</p>
+                    <p><strong>20:00</strong> - Банкет и развлекательная программа</p>
+                </div>
+            </div>
+
+            <div id="notification" class="notification"></div>
+            
+            <form class="rsvp-form" id="weddingForm">
+                <div class="form-group">
+                    <label class="form-label">Ваше имя и фамилия *</label>
+                    <input type="text" class="form-input" name="name" required placeholder="Иван Иванов">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Ваш телефон *</label>
+                    <input type="tel" class="form-input" name="phone" required placeholder="+7 (999) 123-45-67">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Количество гостей</label>
+                    <select class="form-select" name="guests">
+                        <option value="1">1</option>
+                        <option value="2" selected>2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Присутствие *</label>
+                    <select class="form-select" name="attendance" required>
+                        <option value="" disabled selected>Подтвердите участие</option>
+                        <option value="yes">С радостью буду!</option>
+                        <option value="no">К сожалению, не смогу</option>
+                        <option value="maybe">Пока не уверен(а)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Музыкальные предпочтения</label>
+                    <select class="form-select" name="music">
+                        <option value="" selected>Любая музыка</option>
+                        <option value="pop">Поп-музыка</option>
+                        <option value="rock">Рок</option>
+                        <option value="jazz">Джаз</option>
+                        <option value="classical">Классика</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Пожелания и поздравления</label>
+                    <textarea class="form-textarea" name="message" rows="4" placeholder="Мы будем рады вашим пожеланиям..."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">
+                    Подтвердить участие
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <p class="footer-text">С любовью, Артём и Виктория</p>
+        <p style="font-size: 0.9rem;">7 Июля 2025</p>
+    </footer>
+
+    <script>
+        const TELEGRAM_CONFIG = {
+            BOT_TOKEN: '8243067151:AAF2rmKWaiui3fv-PRoyStX3qJirX6RTfe4',
+            CHAT_ID: '-5024722123'
+        };
+
+        // Плавные анимации при скролле
+        class ScrollAnimator {
+            constructor() {
+                this.observerOptions = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -30px 0px'
+                };
+                this.observer = new IntersectionObserver(this.handleIntersect.bind(this), this.observerOptions);
+            }
+
+            handleIntersect(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }
+
+            observeElements() {
+                const elements = [
+                    ...document.querySelectorAll('.timeline-item'),
+                    ...document.querySelectorAll('.gallery-item'),
+                    ...document.querySelectorAll('.info-card'),
+                    ...document.querySelectorAll('.form-group'),
+                    ...document.querySelectorAll('.footer-text'),
+                    document.querySelector('.rsvp-title'),
+                    document.querySelector('.submit-btn')
+                ];
+
+                elements.forEach(element => {
+                    if (element) this.observer.observe(element);
+                });
+            }
+        }
+
+        // Telegram отправка
+        class TelegramSender {
+            constructor() {
+                this.token = TELEGRAM_CONFIG.BOT_TOKEN;
+                this.chatId = TELEGRAM_CONFIG.CHAT_ID;
+                this.apiUrl = `https://api.telegram.org/bot${this.token}/sendMessage`;
+                this.maxRetries = 3;
+                this.retryDelay = 1000;
+            }
+
+            async sendWithRetry(data, retries = this.maxRetries) {
+                try {
+                    const response = await fetch(this.apiUrl, {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify(data)
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (!result.ok && retries > 0) {
+                        await new Promise(resolve => setTimeout(resolve, this.retryDelay));
+                        return this.sendWithRetry(data, retries - 1);
+                    }
+                    
+                    return result.ok;
+                } catch (error) {
+                    if (retries > 0) {
+                        await new Promise(resolve => setTimeout(resolve, this.retryDelay));
+                        return this.sendWithRetry(data, retries - 1);
+                    }
+                    throw error;
+                }
+            }
+
+            showNotification(message, type = 'success') {
+                const notification = document.getElementById('notification');
+                notification.textContent = message;
+                notification.className = `notification ${type}`;
+                notification.classList.add('show');
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 5000);
+            }
+
+            async sendFormData(formData) {
+                const message = this.formatMessage(formData);
+                const data = {
+                    chat_id: this.chatId,
+                    text: message,
+                    parse_mode: 'HTML'
+                };
+
+                try {
+                    return await this.sendWithRetry(data);
+                } catch (error) {
+                    console.error('Ошибка отправки:', error);
+                    return false;
+                }
+            }
+
+            formatMessage(data) {
+                const attendanceText = {
+                    'yes': '✅ С радостью буду!',
+                    'no': '❌ К сожалению, не смогу',
+                    'maybe': '❓ Пока не уверен(а)'
+                }[data.attendance] || data.attendance;
+
+                return `
+<b>🎊 НОВЫЙ ОТВЕТ НА СВАДЕБНОЕ ПРИГЛАШЕНИЕ</b>
+
+<b>👤 Гость:</b> ${data.name}
+<b>📞 Телефон:</b> ${data.phone}
+<b>👥 Гостей:</b> ${data.guests}
+
+<b>🎯 Присутствие:</b> ${attendanceText}
+<b>🎵 Музыка:</b> ${data.music || 'любая'}
+
+<b>💝 Пожелания:</b> ${data.message || 'нет'}
+
+<b>📅 Отправлено:</b> ${new Date().toLocaleString('ru-RU')}
+                `.trim();
+            }
+        }
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', () => {
+            const animator = new ScrollAnimator();
+            setTimeout(() => {
+                animator.observeElements();
+            }, 500);
+
+            const telegramSender = new TelegramSender();
+            const form = document.getElementById('weddingForm');
+            const submitBtn = document.querySelector('.submit-btn');
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const originalText = submitBtn.textContent;
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Отправка...';
+                
+                telegramSender.showNotification('Отправляем ваш ответ...', 'loading');
+                
+                try {
+                    const formData = new FormData(form);
+                    const data = {
+                        name: formData.get('name'),
+                        phone: formData.get('phone'),
+                        guests: formData.get('guests'),
+                        attendance: formData.get('attendance'),
+                        music: formData.get('music'),
+                        message: formData.get('message')
+                    };
+                    
+                    const success = await telegramSender.sendFormData(data);
+                    
+                    if (success) {
+                        telegramSender.showNotification('Спасибо! Ваш ответ очень важен для нас!', 'success');
+                        form.reset();
+                    } else {
+                        telegramSender.showNotification('Ошибка отправки. Попробуйте ещё раз.', 'error');
+                    }
+                } catch (error) {
+                    telegramSender.showNotification('Произошла ошибка. Свяжитесь с нами.', 'error');
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalText;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
